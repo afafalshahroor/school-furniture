@@ -4,488 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#c85a17">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <title>سجل الأثاث المدرسي الذكي</title>
 <style>
   :root{
-    --bg:#f8f4f0;
-    --surface:#ffffff;
-    --primary:#c85a17;
-    --primary-dark:#9e420b;
-    --border:#e8ccb8;
-    --text:#241912;
-    --muted:#695446;
-    --ok:#1f6f36;
-    --warn:#9a3b08;
-    --danger:#b42318;
-    --info:#155eef;
+    --bg:#f8f4f0;--surface:#ffffff;--primary:#c85a17;--primary-dark:#9e420b;
+    --border:#e8ccb8;--text:#241912;--muted:#695446;--ok:#1f6f36;--warn:#9a3b08;--info:#155eef;
   }
-
   *{box-sizing:border-box}
-  body{
-    font-family:Tahoma,Arial,sans-serif;
-    background:var(--bg);
-    margin:0;
-    color:var(--text);
-    line-height:1.55;
-    padding-bottom:24px;
-  }
-
-  header{
-    background:linear-gradient(135deg,#c85a17,#e07228);
-    color:#fff;
-    padding:14px 18px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    flex-wrap:wrap;
-    box-shadow:0 3px 12px rgba(158,66,11,.2);
-    position:sticky;
-    top:0;
-    z-index:100;
-  }
-
-  .app-bar-actions{
-    display:flex;
-    gap:6px;
-    align-items:center;
-    flex-wrap:wrap;
-  }
-
-  .home-btn{
-    background:rgba(255,255,255,.18);
-    color:#fff;
-    border:1px solid rgba(255,255,255,.45);
-    padding:6px 12px;
-    border-radius:8px;
-    font-weight:bold;
-    font-size:12.5px;
-    cursor:pointer;
-  }
-  .home-btn:hover{background:rgba(255,255,255,.3)}
-
-  /* لوحة التطبيق الرئيسية (البطاقات) */
-  .dash-wrap{
-    max-width:1100px;
-    margin:18px auto;
-    padding:0 16px;
-  }
-
-  .dash-welcome{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:16px 18px;
-    margin-bottom:16px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:10px;
-    box-shadow:0 3px 10px rgba(0,0,0,.04);
-  }
-
-  .dash-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:14px;
-  }
-
-  .dash-card{
-    background:var(--surface);
-    border:1.5px solid var(--border);
-    border-radius:16px;
-    padding:20px 16px;
-    text-align:center;
-    cursor:pointer;
-    transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
-    box-shadow:0 4px 12px rgba(158,66,11,.06);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-  }
-
-  .dash-card:hover{
-    transform:translateY(-3px);
-    border-color:var(--primary);
-    box-shadow:0 8px 20px rgba(200,90,23,.14);
-  }
-
-  .dash-card:active{transform:scale(.98)}
-
-  .dash-icon{
-    width:54px;
-    height:54px;
-    border-radius:14px;
-    background:#fff1e6;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:27px;
-  }
-
-  .dash-title{
-    font-size:15.5px;
-    font-weight:bold;
-    color:#2b190d;
-  }
-
-  .dash-desc{
-    font-size:12px;
-    color:var(--muted);
-  }
-
-  /* شريط التنقل السريع داخل الأقسام */
-  nav{
-    background:#fff1e6;
-    padding:8px 14px;
-    display:flex;
-    gap:6px;
-    flex-wrap:wrap;
-    border-bottom:1px solid var(--border);
-  }
-
-  nav button{
-    background:#fff;
-    border:1px solid #dfb08e;
-    padding:7px 12px;
-    border-radius:8px;
-    cursor:pointer;
-    font-weight:bold;
-    color:#4a2812;
-    font-size:12.5px;
-  }
-
-  nav button.on{
-    background:var(--primary);
-    color:#fff;
-    border-color:var(--primary-dark);
-  }
-
+  body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);margin:0;color:var(--text);line-height:1.55;padding-bottom:24px}
+  header{background:linear-gradient(135deg,#c85a17,#e07228);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+  .home-btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45);padding:6px 12px;border-radius:8px;font-weight:bold;font-size:12.5px;cursor:pointer}
+  .dash-wrap{max-width:1100px;margin:18px auto;padding:0 16px}
+  .dash-welcome{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .dash-card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:20px 16px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .dash-card:hover{border-color:var(--primary)}
+  .dash-icon{width:54px;height:54px;border-radius:14px;background:#fff1e6;display:flex;align-items:center;justify-content:center;font-size:27px}
+  .dash-title{font-size:15.5px;font-weight:bold;color:#2b190d}
+  .dash-desc{font-size:12px;color:var(--muted)}
+  nav{background:#fff1e6;padding:8px 14px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+  nav button{background:#fff;border:1px solid #dfb08e;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:bold;color:#4a2812;font-size:12.5px}
+  nav button.on{background:var(--primary);color:#fff;border-color:var(--primary-dark)}
   .pg{padding:16px;max-width:1400px;margin:0 auto}
-
-  .box{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:16px;
-    margin-bottom:16px;
-    box-shadow:0 3px 12px rgba(158,66,11,.05);
-  }
-
-  .g{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(185px,1fr));
-    gap:12px;
-  }
-
-  label{
-    display:flex;
-    flex-direction:column;
-    font-size:12.5px;
-    font-weight:bold;
-    color:#3b271a;
-  }
-
-  input,select,textarea{
-    padding:9px 10px;
-    border:1px solid #cbb6a6;
-    border-radius:8px;
-    margin-top:5px;
-    font-family:inherit;
-    font-size:13.5px;
-    background:#fff;
-    color:var(--text);
-  }
-
-  input:focus,select:focus,textarea:focus{
-    outline:none;
-    border-color:var(--primary);
-    box-shadow:0 0 0 3px rgba(200,90,23,.12);
-  }
-
-  .btn{
-    background:var(--primary);
-    color:#fff;
-    border:none;
-    padding:10px 16px;
-    border-radius:8px;
-    cursor:pointer;
-    font-weight:bold;
-    font-size:13px;
-  }
-  .btn:hover{background:var(--primary-dark)}
+  .box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+  .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+  label{display:flex;flex-direction:column;font-size:12.5px;font-weight:bold;color:#3b271a}
+  input,select{padding:9px 10px;border:1px solid #cbb6a6;border-radius:8px;margin-top:5px;font-family:inherit;font-size:13.5px;background:#fff;color:var(--text)}
+  .btn{background:var(--primary);color:#fff;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:13px}
   .btn.s{padding:6px 10px;font-size:12px}
-  .btn.g2{background:var(--ok)}
-  .btn.b2{background:var(--info)}
-  .btn.m2{background:#667085}
-
-  table{
-    width:100%;
-    border-collapse:collapse;
-    margin-top:10px;
-    font-size:12.5px;
-    background:#fff;
-  }
-
+  .btn.g2{background:var(--ok)}.btn.b2{background:var(--info)}.btn.m2{background:#667085}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px;background:#fff}
   th,td{border:1px solid #8a796d;padding:7px 8px;text-align:center}
   th{background:#f7e2d2;color:#2b190d;font-weight:bold}
-  tbody tr:hover{background:#fff7f0}
-  .entry-row{background:#ffffff}
-  .exit-row{background:#fffaf5;color:#3d2b1f}
-  .exit-badge{
-    display:inline-block;
-    background:#fde2cf;
-    color:var(--warn);
-    font-weight:bold;
-    padding:1px 8px;
-    border-radius:6px;
-    font-size:11px;
-  }
-
-  .tbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-bottom:10px;
-  }
-
-  .kpis{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-    gap:10px;
-    margin-bottom:14px;
-  }
-
-  .kpi{
-    background:linear-gradient(180deg,#fffaf6,#fff1e6);
-    border:1px solid var(--border);
-    border-radius:10px;
-    padding:11px;
-    text-align:center;
-    font-size:12px;
-    font-weight:bold;
-    color:var(--muted);
-  }
-
-  .kpi b{
-    display:block;
-    font-size:20px;
-    color:var(--primary-dark);
-    margin-top:3px;
-  }
-
-  .sync-pill{
-    display:inline-flex;
-    align-items:center;
-    gap:5px;
-    font-size:11.5px;
-    padding:5px 11px;
-    border-radius:16px;
-    font-weight:bold;
-    background:#fff;
-    color:#1f6f36;
-    border:1px solid #f2cbb0;
-  }
-
-  .sync-btn{
-    background:#fff7f0;
-    color:#7c3b15;
-    border:1px solid #f2cbb0;
-    padding:6px 11px;
-    border-radius:8px;
-    font-size:11.5px;
-    font-weight:bold;
-    cursor:pointer;
-  }
-
-  #loginBox{
-    max-width:430px;
-    margin:42px auto;
-    background:#fff;
-    border:2px solid var(--border);
-    border-radius:16px;
-    padding:26px;
-    box-shadow:0 12px 30px rgba(158,66,11,.1);
-  }
-
-  .prep-credit{
-    margin-top:16px;
-    padding-top:12px;
-    border-top:1px dashed #e3a77d;
-    text-align:center;
-    font-size:13px;
-    font-weight:bold;
-    color:#7c3b15;
-  }
-
-  .ministry-head{
-    display:grid;
-    grid-template-columns:1fr auto 1fr;
-    align-items:center;
-    gap:14px;
-    border-bottom:2px solid #2b1d14;
-    padding-bottom:12px;
-    margin-bottom:14px;
-  }
-
-  .ministry-ar{text-align:right;font-size:13px;line-height:1.55;font-weight:bold}
-  .ministry-en{text-align:left;direction:ltr;font-size:11.5px;line-height:1.45;font-weight:bold}
-  .ministry-logo{display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .ministry-title{
-    text-align:center;
-    font-size:17px;
-    font-weight:bold;
-    margin:10px 0 14px;
-    color:#2b190d;
-    text-decoration:underline;
-  }
-
-  .meta-line{
-    display:flex;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:12px;
-    font-size:13px;
-    font-weight:bold;
-    margin-bottom:12px;
-    background:#fff9f4;
-    padding:10px 12px;
-    border-radius:8px;
-    border:1px solid #f1d3bc;
-  }
-
-  .meta-line input{width:auto;min-width:110px;padding:4px 8px;margin:0 4px;font-weight:bold}
-
-  .comm-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:10px;
-    margin-top:12px;
-    font-size:12.5px;
-  }
-
-  .comm-box{
-    border:1px solid #c9b4a5;
-    border-radius:8px;
-    padding:9px;
-    background:#fcfaf8;
-    font-weight:bold;
-  }
-
-  .comm-box input{width:100%;margin-top:6px;padding:6px 8px;font-size:12px}
-
-  .labels{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
-    gap:14px;
-    align-items:start;
-  }
-
-  .lbl{
-    border:2px dashed #5a3e2b;
-    border-radius:10px;
-    padding:10px;
-    background:#fff;
-    font-size:12px;
-    break-inside:avoid;
-  }
-
-  .lbl-hdr{
-    background:#fff1e6;
-    border:1px solid #e6b898;
-    border-radius:6px;
-    padding:6px 8px;
-    font-weight:bold;
-    color:var(--primary-dark);
-    font-size:13px;
-    text-align:center;
-    margin-bottom:6px;
-  }
-
-  .lbl-subtag{
-    display:inline-block;
-    background:#f7e2d2;
-    color:#3b271a;
-    border-radius:5px;
-    padding:1px 6px;
-    font-size:10.5px;
-    margin-top:3px;
-  }
-
-  .lbl-row{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:5px;
-    margin-bottom:5px;
-  }
-
-  .lbl-cell{
-    border:1px solid #d8c7ba;
-    border-radius:6px;
-    padding:5px 7px;
-    background:#fffdfb;
-    margin-bottom:5px;
-    word-break:break-word;
-  }
-
-  .lbl-row .lbl-cell{margin-bottom:0}
-  .lbl-cell b{color:#4a2812;display:block;font-size:11px;margin-bottom:1px}
-  .lbl-cell span{font-size:12.5px;font-weight:bold;color:#1f150e}
-
-  #sBox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;overflow:auto;padding:20px}
-  .sSheet{max-width:940px;margin:auto;background:#fff;padding:22px;border-radius:12px;border:1px solid var(--border)}
-  .toast{
-    position:fixed;
-    bottom:18px;
-    left:18px;
-    background:#241912;
-    color:#fff;
-    padding:10px 16px;
-    border-radius:9px;
-    font-size:13px;
-    font-weight:bold;
-    z-index:2000;
-    display:none;
-    box-shadow:0 6px 18px rgba(0,0,0,.22);
-  }
-
-  @media (max-width:720px){
-    .ministry-head{grid-template-columns:1fr;text-align:center}
-    .ministry-ar,.ministry-en{text-align:center}
-    .comm-grid{grid-template-columns:1fr 1fr}
-    .dash-grid{grid-template-columns:1fr 1fr}
-  }
-
-  @media (max-width:430px){
-    .dash-grid{grid-template-columns:1fr}
-  }
-
-  @media print{
-    .np,nav,header,.toast,.dash-wrap{display:none!important}
-    body{background:#fff}
-    .pg{padding:0;max-width:none}
-    .box{border:none;box-shadow:none;padding:0;margin-bottom:10px}
-    th,td{border:1px solid #000}
-    input,select{border:none;background:transparent}
-    .lbl{border:1.5px dashed #000}
-  }
+  .tbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:14px}
+  .kpi{background:#fff8f2;border:1px solid var(--border);border-radius:10px;padding:11px;text-align:center;font-size:12px;font-weight:bold;color:var(--muted)}
+  .kpi b{display:block;font-size:20px;color:var(--primary-dark);margin-top:3px}
+  .sync-pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:5px 11px;border-radius:16px;font-weight:bold;background:#fff;color:#1f6f36;border:1px solid #f2cbb0}
+  .sync-btn{background:#fff7f0;color:#7c3b15;border:1px solid #f2cbb0;padding:6px 11px;border-radius:8px;font-size:11.5px;font-weight:bold;cursor:pointer}
+  #loginBox{max-width:430px;margin:42px auto;background:#fff;border:2px solid var(--border);border-radius:16px;padding:26px}
+  .prep-credit{margin-top:16px;padding-top:12px;border-top:1px dashed #e3a77d;text-align:center;font-size:13px;font-weight:bold;color:#7c3b15}
+  .labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .lbl{border:2px dashed #5a3e2b;border-radius:10px;padding:10px;background:#fff;font-size:12px}
+  .toast{position:fixed;bottom:18px;left:18px;background:#241912;color:#fff;padding:10px 16px;border-radius:9px;font-size:13px;font-weight:bold;z-index:2000;display:none}
+  @media print{.np,nav,header,.toast,.dash-wrap{display:none!important}body{background:#fff}.pg{padding:0}}
 </style>
 </head>
 <body>
 
 <div id="toast" class="toast"></div>
 
-<!-- شاشة الدخول -->
 <div id="loginBox">
   <h2 style="margin:0 0 6px;color:#c85a17;text-align:center">🔐 سجل الأثاث المدرسي الذكي</h2>
-  <p style="margin:0 0 16px;font-size:12.5px;color:#695446;text-align:center">مربوط تلقائياً بالسحابة لمزامنة البيانات بين الهاتف والحاسوب</p>
+  <p style="margin:0 0 16px;font-size:12.5px;color:#695446;text-align:center">مزامنة تلقائية عبر السحابة بين الهاتف والحاسوب</p>
   <label style="margin-bottom:12px">الرقم الوطني للمدرسة (School ID)
     <input id="lSid" inputmode="numeric" placeholder="مثال: 26111148">
   </label>
@@ -493,337 +64,135 @@
     <input id="lPw" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
   </label>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button type="button" class="btn" style="flex:1" onclick="doLogin()">دخول إلى التطبيق</button>
-    <button type="button" class="btn g2" onclick="demoLogin()">تجربة نموذجية</button>
+    <button type="button" id="btnLogin" class="btn" style="flex:1">دخول إلى التطبيق</button>
+    <button type="button" id="btnDemo" class="btn g2">تجربة نموذجية</button>
   </div>
   <div class="prep-credit">إعداد: عفاف الشحرور</div>
 </div>
 
-<!-- واجهة التطبيق -->
 <div id="w" style="display:none">
   <header class="np">
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <button type="button" class="home-btn" onclick="goHome()">🏠 الرئيسية</button>
+      <button type="button" id="btnHomeTop" class="home-btn">🏠 الرئيسية</button>
       <span id="hs" style="font-weight:bold;font-size:14.5px">🏫 المدرسة</span>
     </div>
-    <div class="app-bar-actions">
-      <span id="syncStatus" class="sync-pill">🔄 جاري الاتصال...</span>
-      <button type="button" class="sync-btn" onclick="manualSyncNow()">🔄 مزامنة</button>
-      <button type="button" onclick="logout()" style="background:#fff;color:#c85a17;border:none;padding:6px 11px;border-radius:8px;font-weight:bold;cursor:pointer">🔒 خروج</button>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span id="syncStatus" class="sync-pill">💻 وضع محلي / جاري الاتصال</span>
+      <button type="button" id="btnSyncNow" class="sync-btn">🔄 مزامنة</button>
+      <button type="button" id="btnLogout" style="background:#fff;color:#c85a17;border:none;padding:6px 11px;border-radius:8px;font-weight:bold;cursor:pointer">🔒 خروج</button>
     </div>
   </header>
 
-  <!-- الشاشة الرئيسية للتطبيق (البطاقات) -->
   <div id="homeDash" class="dash-wrap np">
     <div class="dash-welcome">
       <div>
-        <div style="font-weight:bold;font-size:15px;color:#c85a17" id="dashSchoolTitle">مرحباً بكِ في نظام سجل الأثاث المدرسي</div>
-        <div style="font-size:12px;color:#695446">اختر البطاقة للانتقال مباشرة إلى القسم المطلوب — المزامنة السحابية مفعّلة تلقائياً</div>
+        <div id="dashSchoolTitle" style="font-weight:bold;font-size:15px;color:#c85a17">مرحباً بكِ</div>
+        <div style="font-size:12px;color:#695446">اختاري الخانة للانتقال مباشرة إلى القسم المطلوب</div>
       </div>
       <div id="dashQuickStats" style="font-size:12.5px;font-weight:bold;color:#1f6f36"></div>
     </div>
-
     <div class="dash-grid">
-      <div class="dash-card" onclick="openSection(1, true)">
-        <div class="dash-icon">➕</div>
-        <div class="dash-title">إضافة حركة جديدة</div>
-        <div class="dash-desc">تسجيل إدخال أو إخراج أثاث أو أجهزة جديدة فوراً</div>
-      </div>
-
-      <div class="dash-card" onclick="openSection(1, false)">
-        <div class="dash-icon">📒</div>
-        <div class="dash-title">سجل الأثاث والبحث</div>
-        <div class="dash-desc">استعراض الحركات، البحث، الفرز، والتصدير إلى Excel</div>
-      </div>
-
-      <div class="dash-card" onclick="openSection(2, false)">
-        <div class="dash-icon">📋</div>
-        <div class="dash-title">الجرد السنوي الرسمي</div>
-        <div class="dash-desc">مطابقة الرصيد الدفتري والفعلي واعتماد لجنة الجرد</div>
-      </div>
-
-      <div class="dash-card" onclick="openSection(3, false)">
-        <div class="dash-icon">📑</div>
-        <div class="dash-title">فهرس الأصناف والصفحات</div>
-        <div class="dash-desc">عرض كل صنف ورقم صفحته وفتح بطاقة الصنف المنفردة</div>
-      </div>
-
-      <div class="dash-card" onclick="openSection(4, false)">
-        <div class="dash-icon">🏷️</div>
-        <div class="dash-title">ملصقات العهدة والأثاث</div>
-        <div class="dash-desc">توليد وطباعة ملصقات تعريف القطع حسب عدد الصنف</div>
-      </div>
-
-      <div class="dash-card" onclick="openSection(5, false)">
-        <div class="dash-icon">⚙️</div>
-        <div class="dash-title">الإعدادات والمزامنة والنسخ</div>
-        <div class="dash-desc">بيانات المدرسة، كلمة السر، وحالة الاتصال السحابي</div>
-      </div>
+      <div class="dash-card" data-open="1" data-focus="1"><div class="dash-icon">➕</div><div class="dash-title">إضافة حركة جديدة</div><div class="dash-desc">تسجيل إدخال أو إخراج أثاث أو أجهزة</div></div>
+      <div class="dash-card" data-open="1"><div class="dash-icon">📒</div><div class="dash-title">سجل الأثاث والبحث</div><div class="dash-desc">عرض السجل، البحث، الفرز، والطباعة</div></div>
+      <div class="dash-card" data-open="2"><div class="dash-icon">📋</div><div class="dash-title">الجرد السنوي الرسمي</div><div class="dash-desc">مطابقة الرصيد الدفتري والفعلي واللجنة</div></div>
+      <div class="dash-card" data-open="3"><div class="dash-icon">📑</div><div class="dash-title">الفهرس والصفحات</div><div class="dash-desc">فهرس الأصناف وأرقام الصفحات</div></div>
+      <div class="dash-card" data-open="4"><div class="dash-icon">🏷️</div><div class="dash-title">الملصقات</div><div class="dash-desc">ملصقات حسب عدد الصنف بدون الرصيد</div></div>
+      <div class="dash-card" data-open="5"><div class="dash-icon">⚙️</div><div class="dash-title">الإعدادات والنسخ</div><div class="dash-desc">بيانات المدرسة، كلمة السر، ونسخ JSON</div></div>
     </div>
   </div>
 
-  <!-- شريط التنقل داخل الأقسام -->
   <nav id="subNav" class="np" style="display:none">
-    <button type="button" onclick="goHome()">🏠 البطاقات</button>
-    <button type="button" id="b1" class="on" onclick="sh(1)">1. السجل والإدخال</button>
-    <button type="button" id="b2" onclick="sh(2)">2. الجرد السنوي</button>
-    <button type="button" id="b3" onclick="sh(3)">3. الفهرس</button>
-    <button type="button" id="b4" onclick="sh(4)">4. الملصقات</button>
-    <button type="button" id="b5" onclick="sh(5)">5. الإعدادات</button>
+    <button type="button" data-home="1">🏠 البطاقات</button>
+    <button type="button" id="b1" data-tab="1">1. السجل والإدخال</button>
+    <button type="button" id="b2" data-tab="2">2. الجرد السنوي</button>
+    <button type="button" id="b3" data-tab="3">3. الفهرس</button>
+    <button type="button" id="b4" data-tab="4">4. الملصقات</button>
+    <button type="button" id="b5" data-tab="5">5. الإعدادات</button>
   </nav>
 
-  <!-- تبويب 1: السجل -->
   <div id="p1" class="pg" style="display:none">
-    <div class="box np" id="entryFormBox">
-      <div class="tbar">
-        <h3 style="margin:0;color:#c85a17">➕ إضافة / تعديل حركة في السجل</h3>
-        <button type="button" class="btn m2 s" onclick="resetForm()">↺ تفريغ الحقول</button>
-      </div>
+    <div class="box np">
+      <div class="tbar"><h3 style="margin:0;color:#c85a17">➕ إضافة / تعديل حركة</h3><button type="button" id="btnReset" class="btn m2 s">↺ تفريغ</button></div>
       <div class="g">
         <input type="hidden" id="ei">
         <label>رقم الصفحة<input id="pg" type="number" min="1" value="1"></label>
         <label>الصنف<input id="nm" placeholder="مثال: مقعد ثنائي"></label>
         <label>الرمز<input id="cd" placeholder="مثال: FRN-01"></label>
-        <label>التاريخ (الإدخال)<input id="dt" type="date"></label>
-        <label>رقم مستند الإدخال<input id="dc" placeholder="مثال: 14/2026"></label>
-        <label>الإدخال (رقم)<input id="inQ" type="number" min="0" value="0"></label>
-        <label>ممن استلمت ولمن سلمت<input id="nt" placeholder="مثال: استلمت من المديرية وسلمت للصف الأول"></label>
-        <label>الإخراجات (رقم)<input id="outQ" type="number" min="0" value="0"></label>
-        <label>ممن استلمت ولمن سلمت (الإخراج)<input id="outParty" placeholder="مثال: سلمت لأمين العهدة / لجنة الإتلاف"></label>
-        <label>رقم مستند الإخراج<input id="outDoc" placeholder="مثال: ص-09/2026"></label>
-        <label>تاريخ الإخراج<input id="outDt" type="date"></label>
-        <label>الرقم التسلسلي / الملاحظات<input id="sr" placeholder="مثال: SN-101..120"></label>
-        <label>الغرفة / الموقع<input id="rm" placeholder="مثال: غرفة صفية 1"></label>
+        <label>التاريخ<input id="dt" type="date"></label>
+        <label>رقم المستند<input id="dc"></label>
+        <label>الإدخال (+)<input id="inQ" type="number" min="0" value="0"></label>
+        <label>ممن استلمت ولمن سلمت<input id="nt"></label>
+        <label>الإخراجات (-)<input id="outQ" type="number" min="0" value="0"></label>
+        <label>الرقم التسلسلي / ملاحظات<input id="sr"></label>
+        <label>الموقع<input id="rm"></label>
         <label>الحالة<select id="st"><option>جيد</option><option>بحاجة لصيانة</option><option>تالف</option><option>مفقود</option></select></label>
       </div>
-      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="btn" onclick="sv()">💾 حفظ الحركة ومزامنتها</button>
-      </div>
+      <div style="margin-top:12px"><button type="button" id="btnSaveItem" class="btn">💾 حفظ ومزامنة</button></div>
     </div>
 
     <div class="box">
-      <div class="ministry-head">
-        <div class="ministry-ar">
-          دولة فلسطين<br>
-          وزارة التربية والتعليم العالي<br>
-          مديرية التربية والتعليم - <input id="dirArHead" style="width:95px;display:inline;padding:2px 5px;font-size:12px" onchange="syncMinistryFields('ar',this.value)">
-        </div>
-        <div class="ministry-logo">
-          <svg width="54" height="54" viewBox="0 0 64 64" aria-label="شعار وزارة التربية والتعليم العالي">
-            <circle cx="32" cy="32" r="29" fill="#fff8f3" stroke="#8b4513" stroke-width="2.5"/>
-            <path d="M16 42 L32 34 L48 42 L48 22 L32 16 L16 22 Z" fill="#c85a17" opacity="0.22" stroke="#8b4513" stroke-width="2"/>
-            <line x1="32" y1="16" x2="32" y2="42" stroke="#8b4513" stroke-width="2"/>
-            <text x="32" y="54" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#5c2d0c">MOEHE</text>
-          </svg>
-        </div>
-        <div class="ministry-en">
-          State of Palestine<br>
-          Ministry of Education &amp; Higher Education<br>
-          Directorate of Education - <input id="dirEnHead" style="width:95px;display:inline;padding:2px 5px;font-size:11px" onchange="syncMinistryFields('en',this.value)">
-        </div>
-      </div>
-
-      <div class="ministry-title">
-        سجل <input id="regTypeHead" style="width:155px;display:inline;padding:2px 6px;font-size:14px;font-weight:bold" onchange="syncMinistryFields('reg',this.value)"> رقم (<input id="listNumHead" style="width:55px;display:inline;padding:2px 6px;font-size:14px;font-weight:bold" onchange="syncMinistryFields('num',this.value)">)
-      </div>
-
       <div class="kpis" id="kpis"></div>
-
       <div class="tbar np">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <input id="q" placeholder="🔍 بحث بالصفحة أو الصنف أو الرمز..." oninput="rn()" style="min-width:220px">
-          <label style="flex-direction:row;align-items:center;gap:6px;margin:0">فرز حسب:
-            <select id="sortBy" onchange="syncSort(this.value)" style="margin:0">
-              <option value="page">رقم الصفحة (تصاعدي)</option>
-              <option value="code">الرمز</option>
-              <option value="name">اسم الصنف</option>
-              <option value="date">التاريخ</option>
-              <option value="room">الموقع</option>
-              <option value="status">الحالة</option>
-            </select>
-          </label>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="btn g2 s" onclick="exportTabExcel('log')">📊 Excel</button>
-          <button type="button" class="btn b2 s" onclick="window.print()">🖨️ طباعة</button>
-        </div>
+        <input id="q" placeholder="🔍 بحث..." style="min-width:200px">
+        <div style="display:flex;gap:6px"><button type="button" id="btnPrint1" class="btn b2 s">🖨️ طباعة</button></div>
       </div>
-
       <div style="overflow-x:auto">
         <table>
-          <thead>
-            <tr>
-              <th>#</th><th>الصفحة</th><th>الرمز</th><th>اسم الصنف</th><th>التاريخ</th><th>المستند</th><th>البيان</th><th>وارد (+)</th><th>منصرف (-)</th><th>الرصيد</th><th>التسلسلي / ملاحظات</th><th>الموقع</th><th>الحالة</th><th class="np">إجراءات</th>
-            </tr>
-          </thead>
+          <thead><tr><th>#</th><th>الصفحة</th><th>الرمز</th><th>الصنف</th><th>التاريخ</th><th>المستند</th><th>البيان</th><th>وارد</th><th>منصرف</th><th>الرصيد</th><th>ملاحظات</th><th>الموقع</th><th>الحالة</th><th class="np">إجراء</th></tr></thead>
           <tbody id="tb"></tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- تبويب 2: الجرد -->
   <div id="p2" class="pg" style="display:none">
     <div class="box">
-      <div class="ministry-head">
-        <div class="ministry-ar">
-          دولة فلسطين<br>
-          وزارة التربية والتعليم العالي<br>
-          مديرية التربية والتعليم - <span id="mDirAr2">الخليل</span>
-        </div>
-        <div class="ministry-logo">
-          <svg width="54" height="54" viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="29" fill="#fff8f3" stroke="#8b4513" stroke-width="2.5"/>
-            <path d="M16 42 L32 34 L48 42 L48 22 L32 16 L16 22 Z" fill="#c85a17" opacity="0.22" stroke="#8b4513" stroke-width="2"/>
-            <line x1="32" y1="16" x2="32" y2="42" stroke="#8b4513" stroke-width="2"/>
-            <text x="32" y="54" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#5c2d0c">MOEHE</text>
-          </svg>
-        </div>
-        <div class="ministry-en">
-          State of Palestine<br>
-          Ministry of Education &amp; Higher Education<br>
-          Directorate of Education - <span id="mDirEn2">Hebron</span>
-        </div>
-      </div>
-
-      <div class="ministry-title">
-        محضر الجرد السنوي الرسمي - سجل <span id="mRegType2">الأثاث والأجهزة</span> رقم (<span id="mListNum2">1</span>)
-      </div>
-
-      <div class="meta-line">
-        <div>المدرسة: <span id="mSchool2"></span></div>
-        <div>الرقم الوطني: <span id="mSid2"></span></div>
-        <div>سنة الجرد: <input id="invYear" value="2026" style="width:75px" onchange="sc()"></div>
-        <div>تاريخ الجرد: <input id="invDate" type="date" onchange="sc()"></div>
-      </div>
-
-      <div class="tbar np">
-        <span style="font-size:12.5px;color:#555">مرتب تصاعدياً حسب <b>رقم الصفحة</b> مع احتساب الرصيد الدفتري والفعلي والفرق تلقائياً.</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="btn g2 s" onclick="exportTabExcel('inv')">📊 Excel</button>
-          <button type="button" class="btn b2 s" onclick="window.print()">🖨️ طباعة</button>
-        </div>
-      </div>
-
+      <div class="tbar"><h3 style="margin:0;color:#c85a17">📋 محضر الجرد السنوي</h3><button type="button" id="btnPrint2" class="btn b2 s np">🖨️ طباعة</button></div>
       <div style="overflow-x:auto">
         <table>
-          <thead>
-            <tr>
-              <th>م</th><th>رقم الصفحة</th><th>اسم الصنف</th><th>الرمز (Code)</th><th>الرقم التسلسلي</th><th>الموقع</th><th>الحالة</th><th>الرصيد الدفتري</th><th>الرصيد الفعلي</th><th>الفرق</th><th>ملاحظات اللجنة</th>
-            </tr>
-          </thead>
+          <thead><tr><th>م</th><th>الصفحة</th><th>الصنف</th><th>الرمز</th><th>الموقع</th><th>الحالة</th><th>الرصيد الدفتري</th><th>الرصيد الفعلي</th><th>الفرق</th></tr></thead>
           <tbody id="itb"></tbody>
         </table>
-      </div>
-
-      <div style="margin-top:16px">
-        <div style="font-weight:bold;font-size:13px;margin-bottom:6px;color:#7c3b15">أعضاء لجنة الجرد والتوقيعات:</div>
-        <div class="comm-grid">
-          <div class="comm-box"><div>رئيس اللجنة / مدير المدرسة:</div><input id="c1Head" placeholder="الاسم والتوقيع" onchange="syncComm(1,this.value)"></div>
-          <div class="comm-box"><div>عضو لجنة الجرد (1):</div><input id="c2Head" placeholder="الاسم والتوقيع" onchange="syncComm(2,this.value)"></div>
-          <div class="comm-box"><div>عضو لجنة الجرد (2):</div><input id="c3Head" placeholder="الاسم والتوقيع" onchange="syncComm(3,this.value)"></div>
-          <div class="comm-box"><div>أمين العهدة / السجل:</div><input id="c4Head" placeholder="الاسم والتوقيع" onchange="syncComm(4,this.value)"></div>
-        </div>
       </div>
     </div>
   </div>
 
-  <!-- تبويب 3: الفهرس -->
   <div id="p3" class="pg" style="display:none">
     <div class="box">
-      <div class="tbar">
-        <h3 style="margin:0;color:#c85a17">📑 فهرس الأصناف والصفحات</h3>
-        <div class="np" style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="btn g2 s" onclick="exportTabExcel('idx')">📊 Excel</button>
-          <button type="button" class="btn b2 s" onclick="window.print()">🖨️ طباعة</button>
-        </div>
-      </div>
+      <div class="tbar"><h3 style="margin:0;color:#c85a17">📑 الفهرس</h3><button type="button" id="btnPrint3" class="btn b2 s np">🖨️ طباعة</button></div>
       <div style="overflow-x:auto">
         <table>
-          <thead>
-            <tr>
-              <th>رقم الصفحة</th><th>الرمز (Code)</th><th>اسم الصنف</th><th>عدد الحركات</th><th>الرصيد الحالي</th><th>المواقع المسجلة</th><th class="np">صفحة الصنف</th>
-            </tr>
-          </thead>
+          <thead><tr><th>الصفحة</th><th>الرمز</th><th>الصنف</th><th>الحركات</th><th>الرصيد</th><th>المواقع</th></tr></thead>
           <tbody id="xtb"></tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- تبويب 4: الملصقات -->
   <div id="p4" class="pg" style="display:none">
     <div class="box">
-      <div class="tbar np">
-        <div>
-          <h3 style="margin:0;color:#c85a17">🏷️ ملصقات تعريف الأثاث والعهدة</h3>
-          <div style="font-size:12px;color:#695446;margin-top:2px">ملصقات حسب عدد الصنف بدون عرض الرصيد، جاهزة للقص واللصق.</div>
-        </div>
-        <button type="button" class="btn b2 s" onclick="window.print()">🖨️ طباعة الملصقات</button>
-      </div>
+      <div class="tbar np"><h3 style="margin:0;color:#c85a17">🏷️ الملصقات (حسب عدد الصنف بدون الرصيد)</h3><button type="button" id="btnPrint4" class="btn b2 s">🖨️ طباعة</button></div>
       <div id="lbls" class="labels"></div>
     </div>
   </div>
 
-  <!-- تبويب 5: الإعدادات -->
   <div id="p5" class="pg" style="display:none">
     <div class="box">
-      <div class="tbar">
-        <h3 style="margin:0;color:#c85a17">⚙️ بيانات المدرسة، الترويسة الرسمية، وكلمة السر</h3>
-        <span id="syncStatusTab5" style="font-size:12.5px;font-weight:bold;color:#1f6f36">حالة المزامنة: متصل تلقائياً</span>
-      </div>
+      <h3 style="margin-top:0;color:#c85a17">⚙️ الإعدادات والنسخ الاحتياطي</h3>
       <div class="g">
-        <label>اسم المدرسة<input id="snSet" onchange="sc()"></label>
-        <label>المديرية (عربي)<input id="dirArSet" onchange="sc()"></label>
-        <label>Directorate (English)<input id="dirEnSet" onchange="sc()"></label>
-        <label>نوع السجل<input id="regTypeSet" onchange="sc()"></label>
-        <label>رقم السجل / القائمة<input id="listNumSet" onchange="sc()"></label>
-        <label>العملة / الوحدة<input id="cu" onchange="sc()"></label>
-        <label>رئيس اللجنة / المدير<input id="c1" onchange="sc()"></label>
-        <label>عضو اللجنة (1)<input id="c2" onchange="sc()"></label>
-        <label>عضو اللجنة (2)<input id="c3" onchange="sc()"></label>
-        <label>أمين العهدة<input id="c4" onchange="sc()"></label>
-        <label>تغيير كلمة السر<input id="newPass" type="password" placeholder="كلمة سر جديدة ثم Enter" onchange="chgPass()"></label>
+        <label>اسم المدرسة<input id="snSet"></label>
+        <label>المديرية<input id="dirArSet"></label>
+        <label>كلمة سر جديدة<input id="newPass" type="password" placeholder="أدخل ثم اضغط حفظ"></label>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" id="btnSaveSettings" class="btn">💾 حفظ الإعدادات</button>
+        <button type="button" id="btnExportJson" class="btn g2">⬇️ تصدير JSON</button>
       </div>
     </div>
-
-    <div class="box">
-      <div class="tbar">
-        <h3 style="margin:0;color:#c85a17">☁️ المزامنة السحابية والنسخ الاحتياطي</h3>
-        <span id="pendingQueueBadge" style="font-size:12px;font-weight:bold;color:#1f6f36">العمليات المعلقة: 0</span>
-      </div>
-      <p style="font-size:12.5px;color:#555;margin-top:0">
-        مشروع السحابة <b>afaf-athath-edf93</b> مدمج ومفعّل تلقائياً في التطبيق دون الحاجة لإدخال المفاتيح يدوياً.
-      </p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <button type="button" class="btn b2" onclick="manualSyncNow()">🔄 مزامنة فورية الآن</button>
-        <button type="button" class="btn g2" onclick="exportBackup()">⬇️ تصدير نسخة احتياطية (JSON)</button>
-        <label class="btn m2" style="flex-direction:row;align-items:center;gap:6px;margin:0;cursor:pointer">
-          ⬆️ استيراد نسخة احتياطية
-          <input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
-        </label>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- نافذة صفحة الصنف المنفردة -->
-<div id="sBox" onclick="if(event.target===this)this.style.display='none'">
-  <div class="sSheet">
-    <div class="tbar np">
-      <h3 style="margin:0;color:#c85a17">📄 بطاقة / صفحة الصنف المنفردة</h3>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="btn g2 s" onclick="exportSinglePageExcel()">📊 Excel</button>
-        <button type="button" class="btn b2 s" onclick="window.print()">🖨️ طباعة</button>
-        <button type="button" class="btn m2 s" onclick="sBox.style.display='none'">✖ إغلاق</button>
-      </div>
-    </div>
-    <div id="sBody"></div>
   </div>
 </div>
 
 <script>
-/* مفاتيح Firebase الخاصة بك مدمجة ومثبتة بشكل دائم */
 var firebaseConfig = {
   apiKey: "AIzaSyCUGIIjNBQbE4nA5MJ_scPzCBZmgBj-1eA",
   authDomain: "afaf-athath-edf93.firebaseapp.com",
@@ -833,503 +202,265 @@ var firebaseConfig = {
   appId: "1:15869799836:web:70d996ac6b1ac653e02c5"
 };
 
-var appId = "afaf-athath-registry";
-var cloudReady = false;
-var syncInFlight = false;
-var lastLocalMutationAt = 0;
+var curKey = "", db = [], cf = {}, iv = {};
 
-var curKey = "";
-var db = [];
-var cf = {};
-var iv = {};
-var currentSinglePage = null;
-
-function esc(v) {
-  return String(v == null ? "" : v)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+function el(id){ return document.getElementById(id); }
+function esc(v){ return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function notify(m){
+  var t = el("toast");
+  t.textContent = m;
+  t.style.display = "block";
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(function(){ t.style.display = "none"; }, 2500);
 }
 
-function escAttr(v) {
-  return esc(v).replace(/`/g, "&#96;");
-}
-
-function notify(msg) {
-  toast.textContent = msg;
-  toast.style.display = "block";
-  clearTimeout(window.__t);
-  window.__t = setTimeout(function() { toast.style.display = "none"; }, 2800);
-}
-
-function getPendingQueueKey() {
-  return curKey ? (curKey + "_pending_sync") : "sch_global_pending_sync";
-}
-
-function getPendingQueue() {
-  try {
-    var q = JSON.parse(localStorage.getItem(getPendingQueueKey()) || "[]");
-    return Array.isArray(q) ? q : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function setPendingQueue(q) {
-  localStorage.setItem(getPendingQueueKey(), JSON.stringify(q || []));
-  updatePendingQueueBadge();
-}
-
-function enqueuePendingOperation(actionName) {
-  if (!curKey || !cf || !cf.sid) return;
-  var q = getPendingQueue();
-  q.push({ sid: String(cf.sid).trim(), action: actionName || "update", at: Date.now() });
-  if (q.length > 60) q = q.slice(-60);
-  setPendingQueue(q);
-}
-
-function updatePendingQueueBadge() {
-  var n = getPendingQueue().length;
-  pendingQueueBadge.textContent = "العمليات المعلقة: " + n;
-  pendingQueueBadge.style.color = n > 0 ? "#b42318" : "#1f6f36";
-}
-
-function setSyncUI(labelText, colorHex) {
-  syncStatus.textContent = labelText;
-  syncStatus.style.color = colorHex || "#1f6f36";
-  syncStatusTab5.textContent = "حالة المزامنة: " + labelText;
-  syncStatusTab5.style.color = colorHex || "#1f6f36";
-  updatePendingQueueBadge();
-}
-
-function saveLocalSnapshot() {
-  if (!curKey || !cf || !cf.sid) return;
+function saveLocal(){
+  if (!curKey) return;
   localStorage.setItem(curKey + "_cf", JSON.stringify(cf));
   localStorage.setItem(curKey + "_db", JSON.stringify(db));
   localStorage.setItem(curKey + "_iv", JSON.stringify(iv));
 }
 
-function pushCloudState(showSyncing, actionName) {
-  if (!curKey || !cf || !cf.sid) return;
-  lastLocalMutationAt = Date.now();
-  saveLocalSnapshot();
-
-  var offline = (typeof navigator !== "undefined" && navigator.onLine === false);
-  if (!cloudReady || offline) {
-    enqueuePendingOperation(actionName || "save");
-    setSyncUI(offline ? "❌ لا يوجد إنترنت (محفوظ محلياً)" : "🔄 بانتظار المزامنة...", "#b54708");
-    return;
-  }
-
-  if (typeof window.__cloudPushState === "function") {
-    window.__cloudPushState(showSyncing, actionName, { cf: cf, db: db, iv: iv, updatedAt: lastLocalMutationAt });
-  }
-}
-
-function manualSyncNow() {
-  saveLocalSnapshot();
-  if (typeof window.__cloudManualSync === "function") {
-    window.__cloudManualSync();
-  } else {
-    notify("🔄 جاري محاولة الاتصال بالسحابة...");
-  }
-}
-
-function defaultConfig(sid, pw) {
-  return {
-    sid: sid,
-    pw: pw || "1234",
-    sn: "مدرسة رقم " + sid,
-    dirAr: "الخليل",
-    dirEn: "Hebron",
-    regType: "الأثاث والأجهزة",
-    listNum: "1",
-    cu: "قطعة",
-    c1: "",
-    c2: "",
-    c3: "",
-    c4: "",
-    sortBy: "page",
-    invYear: "2026",
-    invDate: new Date().toISOString().slice(0, 10)
-  };
-}
-
-function populateSettingsInputs() {
-  snSet.value = cf.sn || "";
-  dirArSet.value = cf.dirAr || "الخليل";
-  dirEnSet.value = cf.dirEn || "Hebron";
-  regTypeSet.value = cf.regType || "الأثاث والأجهزة";
-  listNumSet.value = cf.listNum || "1";
-  cu.value = cf.cu || "قطعة";
-  c1.value = cf.c1 || "";
-  c2.value = cf.c2 || "";
-  c3.value = cf.c3 || "";
-  c4.value = cf.c4 || "";
-  sortBy.value = cf.sortBy || "page";
-  invYear.value = cf.invYear || "2026";
-  invDate.value = cf.invDate || new Date().toISOString().slice(0, 10);
-
-  dirArHead.value = cf.dirAr || "الخليل";
-  dirEnHead.value = cf.dirEn || "Hebron";
-  regTypeHead.value = cf.regType || "الأثاث والأجهزة";
-  listNumHead.value = cf.listNum || "1";
-
-  mDirAr2.textContent = cf.dirAr || "الخليل";
-  mDirEn2.textContent = cf.dirEn || "Hebron";
-  mRegType2.textContent = cf.regType || "الأثاث والأجهزة";
-  mListNum2.textContent = cf.listNum || "1";
-  mSchool2.textContent = cf.sn || "";
-  mSid2.textContent = cf.sid || "";
-
-  c1Head.value = cf.c1 || "";
-  c2Head.value = cf.c2 || "";
-  c3Head.value = cf.c3 || "";
-  c4Head.value = cf.c4 || "";
-
-  hs.textContent = "🏫 " + (cf.sn || ("مدرسة رقم " + cf.sid));
-  dashSchoolTitle.textContent = "🏫 " + (cf.sn || ("مدرسة رقم " + cf.sid)) + " (" + cf.sid + ")";
-}
-
-function enterSchool(sid, pw, isDemo) {
+function enterSchool(sid, pw, isDemo){
+  sid = String(sid || "").trim();
+  if (!sid) return notify("أدخلي الرقم الوطني للمدرسة");
   curKey = "sch_" + sid;
-  var savedCf = JSON.parse(localStorage.getItem(curKey + "_cf") || "null");
-  if (!savedCf) {
-    cf = defaultConfig(sid, pw);
-    if (isDemo) {
-      db = [
-        { id: 1, pg: 1, nm: "مقعد مدرسي ثنائي", cd: "FRN-01", dt: "2026-02-10", dc: "10/2026", inQ: 20, outQ: 0, nt: "استلام من المديرية", outParty: "", outDoc: "", outDt: "", sr: "SN-01..20", rm: "غرفة صفية 1", st: "جيد" },
-        { id: 2, pg: 2, nm: "سبورة بيضاء", cd: "BRD-02", dt: "2026-02-12", dc: "11/2026", inQ: 5, outQ: 1, nt: "توزيع على الصفوف", outParty: "لجنة الإتلاف", outDoc: "ص-02/2026", outDt: "2026-04-01", sr: "SN-201..205", rm: "غرفة صفية 2", st: "جيد" }
-      ];
-    } else {
-      db = [];
-    }
+  var savedCf = null;
+  try { savedCf = JSON.parse(localStorage.getItem(curKey + "_cf") || "null"); } catch(e){ savedCf = null; }
+
+  if (!savedCf){
+    cf = { sid: sid, pw: pw || "1234", sn: "مدرسة رقم " + sid, dirAr: "الخليل" };
+    db = isDemo ? [
+      { id: 1, pg: 1, nm: "مقعد ثنائي", cd: "FRN-01", dt: "2026-02-10", dc: "10/2026", inQ: 15, outQ: 0, nt: "استلام من المديرية", sr: "SN-01..15", rm: "غرفة 1", st: "جيد" },
+      { id: 2, pg: 2, nm: "سبورة بيضاء", cd: "BRD-02", dt: "2026-02-12", dc: "11/2026", inQ: 4, outQ: 1, nt: "توزيع", sr: "SN-21..24", rm: "غرفة 2", st: "جيد" }
+    ] : [];
     iv = {};
-    saveLocalSnapshot();
+    saveLocal();
   } else {
-    if (pw && savedCf.pw && savedCf.pw !== pw && !isDemo) {
-      return notify("❌ كلمة السر غير صحيحة");
-    }
-    cf = Object.assign({}, defaultConfig(sid, pw), savedCf);
-    db = JSON.parse(localStorage.getItem(curKey + "_db") || "[]");
-    iv = JSON.parse(localStorage.getItem(curKey + "_iv") || "{}");
+    if (!isDemo && pw && savedCf.pw && savedCf.pw !== pw) return notify("كلمة السر غير صحيحة");
+    cf = Object.assign({ sid: sid, pw: "1234", sn: "مدرسة رقم " + sid, dirAr: "الخليل" }, savedCf);
+    try { db = JSON.parse(localStorage.getItem(curKey + "_db") || "[]"); } catch(e){ db = []; }
+    try { iv = JSON.parse(localStorage.getItem(curKey + "_iv") || "{}"); } catch(e){ iv = {}; }
   }
 
-  loginBox.style.display = "none";
-  w.style.display = "block";
-  if (!dt.value) dt.value = new Date().toISOString().slice(0, 10);
-  populateSettingsInputs();
-  rn();
+  el("loginBox").style.display = "none";
+  el("w").style.display = "block";
+  if (!el("dt").value) el("dt").value = new Date().toISOString().slice(0, 10);
+  fillSettings();
   goHome();
-
-  if (typeof window.__cloudOnSchoolEnter === "function") {
-    window.__cloudOnSchoolEnter(sid);
-  }
+  if (typeof window.__syncPush === "function") window.__syncPush(cf, db, iv);
 }
 
-function doLogin() {
-  var sid = lSid.value.trim();
-  var pw = lPw.value;
-  if (!sid) return notify("⚠️ أدخل الرقم الوطني للمدرسة");
-  enterSchool(sid, pw, false);
-}
+function doLogin(){ enterSchool(el("lSid").value, el("lPw").value, false); }
+function demoLogin(){ enterSchool("26111148", "1234", true); }
 
-function demoLogin() {
-  enterSchool("26111148", "1234", true);
-}
-
-function logout() {
-  if (typeof window.__cloudUnsubscribe === "function") window.__cloudUnsubscribe();
+function logout(){
   curKey = "";
-  w.style.display = "none";
-  loginBox.style.display = "block";
-  lPw.value = "";
+  el("w").style.display = "none";
+  el("loginBox").style.display = "block";
+  el("lPw").value = "";
 }
 
-/* التنقل بين البطاقات الرئيسية والأقسام */
-function goHome() {
-  homeDash.style.display = "block";
-  subNav.style.display = "none";
-  for (var i = 1; i <= 5; i++) {
-    var p = document.getElementById("p" + i);
-    if (p) p.style.display = "none";
-  }
+function goHome(){
+  el("homeDash").style.display = "block";
+  el("subNav").style.display = "none";
+  for (var i = 1; i <= 5; i++) el("p" + i).style.display = "none";
   rn();
 }
 
-function openSection(n, focusForm) {
-  homeDash.style.display = "none";
-  subNav.style.display = "flex";
-  sh(n);
-  if (focusForm && n === 1) {
+function openSection(n, focusItem){
+  el("homeDash").style.display = "none";
+  el("subNav").style.display = "flex";
+  for (var i = 1; i <= 5; i++){
+    el("p" + i).style.display = (i === n) ? "block" : "none";
+    el("b" + i).className = (i === n) ? "on" : "";
+  }
+  if (n === 1 && focusItem){
     resetForm();
-    setTimeout(function() { if (nm) nm.focus(); }, 100);
-  }
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function sh(n) {
-  homeDash.style.display = "none";
-  subNav.style.display = "flex";
-  for (var i = 1; i <= 5; i++) {
-    var p = document.getElementById("p" + i);
-    var b = document.getElementById("b" + i);
-    if (p) p.style.display = (i === n) ? "block" : "none";
-    if (b) b.className = (i === n) ? "on" : "";
+    setTimeout(function(){ el("nm").focus(); }, 80);
   }
   rn();
 }
 
-function syncMinistryFields(kind, val) {
-  if (kind === "ar") { cf.dirAr = val; dirArSet.value = val; }
-  if (kind === "en") { cf.dirEn = val; dirEnSet.value = val; }
-  if (kind === "reg") { cf.regType = val; regTypeSet.value = val; }
-  if (kind === "num") { cf.listNum = val; listNumSet.value = val; }
-  populateSettingsInputs();
-  pushCloudState(false, "ministry_meta");
+function fillSettings(){
+  el("snSet").value = cf.sn || "";
+  el("dirArSet").value = cf.dirAr || "الخليل";
+  el("hs").textContent = "🏫 " + (cf.sn || ("مدرسة رقم " + cf.sid));
+  el("dashSchoolTitle").textContent = "🏫 " + (cf.sn || ("مدرسة رقم " + cf.sid)) + " (" + cf.sid + ")";
 }
 
-function syncComm(idx, val) {
-  cf["c" + idx] = val;
-  document.getElementById("c" + idx).value = val;
-  pushCloudState(false, "committee");
-}
-
-function syncSort(val) {
-  cf.sortBy = val;
-  pushCloudState(false, "sort");
+function saveSettings(){
+  cf.sn = el("snSet").value.trim() || ("مدرسة رقم " + cf.sid);
+  cf.dirAr = el("dirArSet").value.trim() || "الخليل";
+  var np = el("newPass").value.trim();
+  if (np){ cf.pw = np; el("newPass").value = ""; }
+  saveLocal();
+  fillSettings();
   rn();
+  if (typeof window.__syncPush === "function") window.__syncPush(cf, db, iv);
+  notify("تم حفظ الإعدادات");
 }
 
-function sc() {
-  cf.sn = snSet.value.trim() || ("مدرسة رقم " + cf.sid);
-  cf.dirAr = dirArSet.value.trim() || "الخليل";
-  cf.dirEn = dirEnSet.value.trim() || "Hebron";
-  cf.regType = regTypeSet.value.trim() || "الأثاث والأجهزة";
-  cf.listNum = listNumSet.value.trim() || "1";
-  cf.cu = cu.value.trim() || "قطعة";
-  cf.c1 = c1.value.trim();
-  cf.c2 = c2.value.trim();
-  cf.c3 = c3.value.trim();
-  cf.c4 = c4.value.trim();
-  cf.invYear = invYear.value.trim() || "2026";
-  cf.invDate = invDate.value || new Date().toISOString().slice(0, 10);
-  populateSettingsInputs();
-  pushCloudState(false, "settings");
-  rn();
+function resetForm(){
+  el("ei").value = "";
+  el("pg").value = "1";
+  el("nm").value = "";
+  el("cd").value = "";
+  el("dt").value = new Date().toISOString().slice(0, 10);
+  el("dc").value = "";
+  el("inQ").value = "0";
+  el("nt").value = "";
+  el("outQ").value = "0";
+  el("sr").value = "";
+  el("rm").value = "";
+  el("st").value = "جيد";
 }
 
-function chgPass() {
-  var np = newPass.value.trim();
-  if (!np) return;
-  cf.pw = np;
-  newPass.value = "";
-  pushCloudState(true, "password");
-  notify("🔐 تم تحديث كلمة السر");
-}
-
-function resetForm() {
-  ei.value = "";
-  pg.value = "1";
-  nm.value = "";
-  cd.value = "";
-  dt.value = new Date().toISOString().slice(0, 10);
-  dc.value = "";
-  inQ.value = "0";
-  nt.value = "";
-  outQ.value = "0";
-  outParty.value = "";
-  outDoc.value = "";
-  outDt.value = "";
-  sr.value = "";
-  rm.value = "";
-  st.value = "جيد";
-}
-
-function sv() {
-  var item = {
-    id: ei.value ? Number(ei.value) : Date.now(),
-    pg: Number(pg.value) || 1,
-    nm: nm.value.trim(),
-    cd: cd.value.trim(),
-    dt: dt.value,
-    dc: dc.value.trim(),
-    inQ: Number(inQ.value) || 0,
-    outQ: Number(outQ.value) || 0,
-    nt: nt.value.trim(),
-    outParty: outParty.value.trim(),
-    outDoc: outDoc.value.trim(),
-    outDt: outDt.value,
-    sr: sr.value.trim(),
-    rm: rm.value.trim(),
-    st: st.value
+function sv(){
+  var nameVal = el("nm").value.trim();
+  if (!nameVal) return notify("أدخلي اسم الصنف");
+  var row = {
+    id: el("ei").value ? Number(el("ei").value) : Date.now(),
+    pg: Number(el("pg").value) || 1,
+    nm: nameVal,
+    cd: el("cd").value.trim(),
+    dt: el("dt").value,
+    dc: el("dc").value.trim(),
+    inQ: Number(el("inQ").value) || 0,
+    nt: el("nt").value.trim(),
+    outQ: Number(el("outQ").value) || 0,
+    sr: el("sr").value.trim(),
+    rm: el("rm").value.trim(),
+    st: el("st").value
   };
-  if (!item.nm) return notify("⚠️ يرجى إدخال اسم الصنف");
-
-  var idx = db.findIndex(function(r) { return r.id === item.id; });
-  if (idx >= 0) db[idx] = item;
-  else db.push(item);
-
+  var idx = db.findIndex(function(r){ return r.id === row.id; });
+  if (idx >= 0) db[idx] = row; else db.push(row);
+  saveLocal();
   resetForm();
   rn();
-  pushCloudState(true, "save_item");
-  notify("✅ تم حفظ الحركة ومزامنتها");
+  if (typeof window.__syncPush === "function") window.__syncPush(cf, db, iv);
+  notify("تم حفظ الحركة");
 }
 
-function editRow(id) {
-  var r = db.find(function(x) { return x.id === id; });
-  if (!r) return;
-  sh(1);
-  ei.value = r.id;
-  pg.value = r.pg || 1;
-  nm.value = r.nm || "";
-  cd.value = r.cd || "";
-  dt.value = r.dt || "";
-  dc.value = r.dc || "";
-  inQ.value = r.inQ || 0;
-  nt.value = r.nt || "";
-  outQ.value = r.outQ || 0;
-  outParty.value = r.outParty || "";
-  outDoc.value = r.outDoc || "";
-  outDt.value = r.outDt || "";
-  sr.value = r.sr || "";
-  rm.value = r.rm || "";
-  st.value = r.st || "جيد";
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function delRow(id) {
-  if (!confirm("هل أنت متأكد من حذف هذه الحركة؟")) return;
-  db = db.filter(function(x) { return x.id !== id; });
-  rn();
-  pushCloudState(true, "delete_item");
-  notify("🗑️ تم حذف الحركة");
-}
-
-function updateInvMeta(key, field, val) {
-  if (!iv[key]) iv[key] = {};
-  if (field === "actual") iv[key].actual = Number(val);
-  else iv[key][field] = val;
-  pushCloudState(false, "inventory_meta");
-  renderInventory();
-}
-
-function getSortedRows() {
-  var term = (q && q.value ? q.value : "").trim().toLowerCase();
-  var filtered = db.filter(function(r) {
-    if (!term) return true;
-    return [r.pg, r.nm, r.cd, r.dc, r.nt, r.outParty, r.outDoc, r.sr, r.rm, r.st]
-      .join(" ")
-      .toLowerCase()
-      .indexOf(term) >= 0;
-  });
-
-  var mode = cf.sortBy || "page";
-  return filtered.slice().sort(function(a, b) {
-    if (mode === "page") return (Number(a.pg) || 0) - (Number(b.pg) || 0) || (a.id - b.id);
-    if (mode === "code") return String(a.cd || "").localeCompare(String(b.cd || ""), "ar");
-    if (mode === "name") return String(a.nm || "").localeCompare(String(b.nm || ""), "ar");
-    if (mode === "date") return String(a.dt || "").localeCompare(String(b.dt || ""));
-    if (mode === "room") return String(a.rm || "").localeCompare(String(b.rm || ""), "ar");
-    if (mode === "status") return String(a.st || "").localeCompare(String(b.st || ""), "ar");
-    return 0;
-  });
-}
-
-function buildGroups() {
+function groupsList(){
   var map = {};
-  db.forEach(function(r) {
-    var k = String(r.pg || 1) + "__" + String(r.cd || "") + "__" + String(r.nm || "");
-    if (!map[k]) {
-      map[k] = {
-        key: k,
-        pg: Number(r.pg) || 1,
-        cd: r.cd || "",
-        nm: r.nm || "",
-        count: 0,
-        inSum: 0,
-        outSum: 0,
-        bal: 0,
-        rooms: [],
-        serials: [],
-        statuses: []
-      };
-    }
-    var g = map[k];
-    g.count += 1;
-    g.inSum += Number(r.inQ) || 0;
-    g.outSum += Number(r.outQ) || 0;
-    g.bal = g.inSum - g.outSum;
-    if (r.rm && g.rooms.indexOf(r.rm) < 0) g.rooms.push(r.rm);
-    if (r.sr && g.serials.indexOf(r.sr) < 0) g.serials.push(r.sr);
-    if (r.st && g.statuses.indexOf(r.st) < 0) g.statuses.push(r.st);
+  db.forEach(function(r){
+    var k = String(r.pg || 1) + "_" + String(r.cd || "") + "_" + String(r.nm || "");
+    if (!map[k]) map[k] = { key: k, pg: Number(r.pg) || 1, cd: r.cd || "", nm: r.nm || "", count: 0, bal: 0, rooms: [] };
+    map[k].count += 1;
+    map[k].bal += (Number(r.inQ) || 0) - (Number(r.outQ) || 0);
+    if (r.rm && map[k].rooms.indexOf(r.rm) < 0) map[k].rooms.push(r.rm);
   });
-
-  return Object.keys(map)
-    .map(function(k) { return map[k]; })
-    .sort(function(a, b) { return a.pg - b.pg || String(a.nm).localeCompare(String(b.nm), "ar"); });
+  return Object.keys(map).map(function(k){ return map[k]; }).sort(function(a,b){ return a.pg - b.pg; });
 }
 
-function renderKPIs() {
-  var totalIn = db.reduce(function(s, r) { return s + (Number(r.inQ) || 0); }, 0);
-  var totalOut = db.reduce(function(s, r) { return s + (Number(r.outQ) || 0); }, 0);
-  var net = totalIn - totalOut;
-  kpis.innerHTML =
-    '<div class="kpi">إجمالي الحركات<b>' + db.length + '</b></div>' +
-    '<div class="kpi">إجمالي الإدخال (+)<b>' + totalIn + '</b></div>' +
-    '<div class="kpi">إجمالي الإخراجات (-)<b>' + totalOut + '</b></div>' +
-    '<div class="kpi">الرصيد النهائي<b>' + net + '</b></div>';
-  if (dashQuickStats) {
-    dashQuickStats.textContent = "الحركات: " + db.length + " | الرصيد الإجمالي: " + net;
+function rn(){
+  if (!curKey) return;
+  var term = (el("q").value || "").trim().toLowerCase();
+  var list = db.filter(function(r){
+    return !term || [r.pg, r.nm, r.cd, r.nt, r.rm, r.st].join(" ").toLowerCase().indexOf(term) >= 0;
+  }).sort(function(a,b){ return (Number(a.pg)||0) - (Number(b.pg)||0); });
+
+  var totIn = db.reduce(function(s,r){ return s + (Number(r.inQ)||0); }, 0);
+  var totOut = db.reduce(function(s,r){ return s + (Number(r.outQ)||0); }, 0);
+  var net = totIn - totOut;
+
+  el("kpis").innerHTML =
+    '<div class="kpi">الحركات<b>' + db.length + '</b></div>' +
+    '<div class="kpi">الإدخال<b>' + totIn + '</b></div>' +
+    '<div class="kpi">الإخراج<b>' + totOut + '</b></div>' +
+    '<div class="kpi">الرصيد<b>' + net + '</b></div>';
+  el("dashQuickStats").textContent = "الحركات: " + db.length + " | الرصيد: " + net;
+
+  var run = 0;
+  el("tb").innerHTML = list.length ? list.map(function(r, i){
+    run += (Number(r.inQ)||0) - (Number(r.outQ)||0);
+    return '<tr><td>'+(i+1)+'</td><td>'+esc(r.pg)+'</td><td>'+esc(r.cd)+'</td><td><b>'+esc(r.nm)+'</b></td><td>'+esc(r.dt)+'</td><td>'+esc(r.dc)+'</td><td>'+esc(r.nt)+'</td><td>'+(Number(r.inQ)||0)+'</td><td>'+(Number(r.outQ)||0)+'</td><td><b>'+run+'</b></td><td>'+esc(r.sr)+'</td><td>'+esc(r.rm)+'</td><td>'+esc(r.st)+'</td><td class="np"><button type="button" class="btn m2 s" data-del="'+r.id+'">حذف</button></td></tr>';
+  }).join("") : '<tr><td colspan="14">لا توجد بيانات</td></tr>';
+
+  var grps = groupsList();
+  el("itb").innerHTML = grps.length ? grps.map(function(g, i){
+    var act = (iv[g.key] && iv[g.key].actual !== undefined) ? Number(iv[g.key].actual) : g.bal;
+    return '<tr><td>'+(i+1)+'</td><td>'+g.pg+'</td><td><b>'+esc(g.nm)+'</b></td><td>'+esc(g.cd)+'</td><td>'+esc(g.rooms.join(", ")||"-")+'</td><td>جيد</td><td>'+g.bal+'</td><td>'+act+'</td><td>'+(act-g.bal)+'</td></tr>';
+  }).join("") : '<tr><td colspan="9">لا توجد أصناف</td></tr>';
+
+  el("xtb").innerHTML = grps.length ? grps.map(function(g){
+    return '<tr><td><b>'+g.pg+'</b></td><td>'+esc(g.cd)+'</td><td><b>'+esc(g.nm)+'</b></td><td>'+g.count+'</td><td>'+g.bal+'</td><td>'+esc(g.rooms.join(", ")||"-")+'</td></tr>';
+  }).join("") : '<tr><td colspan="6">الفهرس فارغ</td></tr>';
+
+  var cards = [];
+  grps.forEach(function(g){
+    var copies = Math.max(1, Math.min(g.bal > 0 ? g.bal : 1, 200));
+    for (var c = 1; c <= copies; c++){
+      cards.push('<div class="lbl"><div><b>'+esc(cf.sn)+'</b></div><div>المديرية: '+esc(cf.dirAr)+' | صفحة: '+g.pg+'</div><div>الصنف: <b>'+esc(g.nm)+'</b></div><div>الرمز: '+esc(g.cd||"-")+' | الموقع: '+esc(g.rooms.join(", ")||"-")+'</div></div>');
+    }
+  });
+  el("lbls").innerHTML = cards.length ? cards.join("") : "<p>لا توجد ملصقات</p>";
+}
+
+function exportJson(){
+  var blob = new Blob([JSON.stringify({ cf: cf, db: db, iv: iv }, null, 2)], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "school_" + (cf.sid || "data") + ".json";
+  a.click();
+}
+
+el("btnLogin").addEventListener("click", doLogin);
+el("btnDemo").addEventListener("click", demoLogin);
+el("btnHomeTop").addEventListener("click", goHome);
+el("btnLogout").addEventListener("click", logout);
+el("btnReset").addEventListener("click", resetForm);
+el("btnSaveItem").addEventListener("click", sv);
+el("btnSaveSettings").addEventListener("click", saveSettings);
+el("btnExportJson").addEventListener("click", exportJson);
+el("q").addEventListener("input", rn);
+["btnPrint1","btnPrint2","btnPrint3","btnPrint4"].forEach(function(id){
+  el(id).addEventListener("click", function(){ window.print(); });
+});
+document.querySelectorAll(".dash-card").forEach(function(card){
+  card.addEventListener("click", function(){
+    openSection(Number(card.getAttribute("data-open")), card.getAttribute("data-focus") === "1");
+  });
+});
+document.querySelectorAll("nav button[data-home]").forEach(function(b){ b.addEventListener("click", goHome); });
+document.querySelectorAll("nav button[data-tab]").forEach(function(b){
+  b.addEventListener("click", function(){ openSection(Number(b.getAttribute("data-tab")), false); });
+});
+el("tb").addEventListener("click", function(ev){
+  var delId = ev.target && ev.target.getAttribute("data-del");
+  if (delId){
+    db = db.filter(function(r){ return String(r.id) !== String(delId); });
+    saveLocal();
+    rn();
+    if (typeof window.__syncPush === "function") window.__syncPush(cf, db, iv);
   }
-}
+});
+</script>
 
-function renderLogTable() {
-  var rows = getSortedRows();
-  var running = 0;
-  tb.innerHTML = rows.length
-    ? rows.map(function(r, i) {
-        var inVal = Number(r.inQ) || 0;
-        var outVal = Number(r.outQ) || 0;
-        running += inVal - outVal;
-        var isExit = outVal > 0 && inVal === 0;
-        var stmt = [r.nt, r.outParty ? ("إخراج: " + r.outParty) : ""].filter(Boolean).join(" | ");
-        var docTxt = [r.dc, r.outDoc ? ("صادر: " + r.outDoc) : ""].filter(Boolean).join(" / ");
-        var dtTxt = r.outDt ? (esc(r.dt || "") + " / " + esc(r.outDt)) : esc(r.dt || "");
-        var notes = [r.sr, r.outDt ? ("ت.الإخراج: " + r.outDt) : ""].filter(Boolean).join(" | ");
-        return (
-          '<tr class="' + (isExit ? "exit-row" : "entry-row") + '">' +
-          '<td>' + (i + 1) + '</td>' +
-          '<td><b>' + esc(r.pg || 1) + '</b></td>' +
-          '<td>' + esc(r.cd || "") + '</td>' +
-          '<td><b>' + esc(r.nm || "") + '</b></td>' +
-          '<td>' + dtTxt + '</td>' +
-          '<td>' + esc(docTxt) + '</td>' +
-          '<td>' + (isExit ? '<span class="exit-badge">منصرف</span> ' : '') + esc(stmt) + '</td>' +
-          '<td>' + inVal + '</td>' +
-          '<td>' + outVal + '</td>' +
-          '<td><b>' + running + '</b></td>' +
-          '<td>' + esc(notes) + '</td>' +
-          '<td>' + esc(r.rm || "") + '</td>' +
-          '<td>' + esc(r.st || "") + '</td>' +
-          '<td class="np">' +
-          '<button type="button" class="btn b2 s" onclick="editRow(' + r.id + ')">تعديل</button> ' +
-          '<button type="button" class="btn m2 s" onclick="delRow(' + r.id + ')">حذف</button>' +
-          '</td>' +
-          '</tr>'
-        );
-      }).join("")
-    : '<tr><td colspan="14">لا توجد حركات مسجلة بعد</td></tr>';
-}
+<script type="module">
+import { initializeApp, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-function renderInventory() {
-  var groups = buildGroups();
-  itb.innerHTML = groups.length
-    ? groups.map(function(g, idx) {
-        var meta = iv[g.key] || {};
-        var bookBal = g.bal;
-        var actualVal = (meta.actual !== undefined && meta.actual !== "") ? Number(meta.actual) : bookBal;
-        var diff = actualVal - bookBal;
-        var noteVal = meta.note ||
+window.__syncPush = async function(cfgObj, dbArr, ivObj){
+  if (!cfgObj || !cfgObj.sid) return;
+  var pill = document.getElementById("syncStatus");
+  try {
+    if (pill) pill.textContent = "🔄 مزامنة...";
+    var app = null;
+    try { app = getApp("afafCloud"); } catch(e){ app = initializeApp(firebaseConfig, "afafCloud"); }
+    var auth = getAuth(app);
+    if (!auth.currentUser) await signInAnonymously(auth);
+    var fdb = getFirestore(app);
+    await setDoc(doc(fdb, "schools_data", "school_" + String(cfgObj.sid)), {
+      cf: cfgObj, db: dbArr, iv: ivObj, updatedAt: Date.now()
+    }, { merge: true });
+    if (pill) pill.textContent = "☁️ متصل سحابياً";
+  } catch(e){
+    if (pill) pill.textContent = "💻 محفوظ محلياً";
+  }
+};
+</script>
+</body>
+</html>
