@@ -77,7 +77,7 @@
       <span id="hs" style="font-weight:bold;font-size:14.5px">🏫 المدرسة</span>
     </div>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-      <span id="syncStatus" class="sync-pill">💻 وضع محلي / جاري الاتصال</span>
+      <span id="syncStatus" class="sync-pill">💻 جاري الاتصال...</span>
       <button type="button" id="btnSyncNow" class="sync-btn">🔄 مزامنة</button>
       <button type="button" id="btnLogout" style="background:#fff;color:#c85a17;border:none;padding:6px 11px;border-radius:8px;font-weight:bold;cursor:pointer">🔒 خروج</button>
     </div>
@@ -133,7 +133,24 @@
     <div class="box">
       <div class="kpis" id="kpis"></div>
       <div class="tbar np">
-        <input id="q" placeholder="🔍 بحث..." style="min-width:200px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <label style="flex-direction:row;align-items:center;gap:6px;margin:0">بحث حسب:
+            <select id="searchBy" style="margin:0">
+              <option value="all">الكل (الرمز / الصفحة / الصنف)</option>
+              <option value="code">الرمز</option>
+              <option value="page">رقم الصفحة</option>
+              <option value="name">اسم الصنف</option>
+            </select>
+          </label>
+          <input id="q" placeholder="🔍 ابحثي بالرمز أو رقم الصفحة أو الصنف..." style="min-width:230px">
+          <label style="flex-direction:row;align-items:center;gap:6px;margin:0">فرز حسب:
+            <select id="sortBy" style="margin:0">
+              <option value="page">رقم الصفحة</option>
+              <option value="name">اسم الصنف</option>
+              <option value="code">الرمز</option>
+            </select>
+          </label>
+        </div>
         <div style="display:flex;gap:6px"><button type="button" id="btnPrint1" class="btn b2 s">🖨️ طباعة</button></div>
       </div>
       <div style="overflow-x:auto">
@@ -202,7 +219,7 @@ var firebaseConfig = {
   appId: "1:15869799836:web:70d996ac6b1ac653e02c5"
 };
 
-var curKey = "", db = [], cf = {}, iv = {};
+var curKey = "", db = [], cf = {}, iv = {}, lastUpdatedAt = 0;
 
 function el(id){ return document.getElementById(id); }
 function esc(v){ return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -219,6 +236,15 @@ function saveLocal(){
   localStorage.setItem(curKey + "_cf", JSON.stringify(cf));
   localStorage.setItem(curKey + "_db", JSON.stringify(db));
   localStorage.setItem(curKey + "_iv", JSON.stringify(iv));
+  localStorage.setItem(curKey + "_ts", String(lastUpdatedAt || Date.now()));
+}
+
+function triggerCloudSave(){
+  lastUpdatedAt = Date.now();
+  saveLocal();
+  if (typeof window.__syncPush === "function") {
+    window.__syncPush(cf, db, iv, lastUpdatedAt);
+  }
 }
 
 function enterSchool(sid, pw, isDemo){
@@ -229,18 +255,20 @@ function enterSchool(sid, pw, isDemo){
   try { savedCf = JSON.parse(localStorage.getItem(curKey + "_cf") || "null"); } catch(e){ savedCf = null; }
 
   if (!savedCf){
-    cf = { sid: sid, pw: pw || "1234", sn: "مدرسة رقم " + sid, dirAr: "الخليل" };
+    cf = { sid: sid, pw: pw || "1234", sn: "مدرسة رقم " + sid, dirAr: "الخليل", sortBy: "page" };
     db = isDemo ? [
       { id: 1, pg: 1, nm: "مقعد ثنائي", cd: "FRN-01", dt: "2026-02-10", dc: "10/2026", inQ: 15, outQ: 0, nt: "استلام من المديرية", sr: "SN-01..15", rm: "غرفة 1", st: "جيد" },
       { id: 2, pg: 2, nm: "سبورة بيضاء", cd: "BRD-02", dt: "2026-02-12", dc: "11/2026", inQ: 4, outQ: 1, nt: "توزيع", sr: "SN-21..24", rm: "غرفة 2", st: "جيد" }
     ] : [];
     iv = {};
+    lastUpdatedAt = Date.now();
     saveLocal();
   } else {
     if (!isDemo && pw && savedCf.pw && savedCf.pw !== pw) return notify("كلمة السر غير صحيحة");
-    cf = Object.assign({ sid: sid, pw: "1234", sn: "مدرسة رقم " + sid, dirAr: "الخليل" }, savedCf);
+    cf = Object.assign({ sid: sid, pw: "1234", sn: "مدرسة رقم " + sid, dirAr: "الخليل", sortBy: "page" }, savedCf);
     try { db = JSON.parse(localStorage.getItem(curKey + "_db") || "[]"); } catch(e){ db = []; }
     try { iv = JSON.parse(localStorage.getItem(curKey + "_iv") || "{}"); } catch(e){ iv = {}; }
+    lastUpdatedAt = Number(localStorage.getItem(curKey + "_ts") || 0);
   }
 
   el("loginBox").style.display = "none";
@@ -248,13 +276,16 @@ function enterSchool(sid, pw, isDemo){
   if (!el("dt").value) el("dt").value = new Date().toISOString().slice(0, 10);
   fillSettings();
   goHome();
-  if (typeof window.__syncPush === "function") window.__syncPush(cf, db, iv);
+  if (typeof window.__syncConnect === "function") {
+    window.__syncConnect(sid, cf, db, iv, lastUpdatedAt);
+  }
 }
 
 function doLogin(){ enterSchool(el("lSid").value, el("lPw").value, false); }
 function demoLogin(){ enterSchool("26111148", "1234", true); }
 
 function logout(){
+  if (typeof window.__syncDisconnect === "function") window.__syncDisconnect();
   curKey = "";
   el("w").style.display = "none";
   el("loginBox").style.display = "block";
@@ -285,6 +316,7 @@ function openSection(n, focusItem){
 function fillSettings(){
   el("snSet").value = cf.sn || "";
   el("dirArSet").value = cf.dirAr || "الخليل";
+  if (el("sortBy")) el("sortBy").value = cf.sortBy || "page";
   el("hs").textContent = "🏫 " + (cf.sn || ("مدرسة رقم " + cf.sid));
   el("dashSchoolTitle").textContent = "🏫 " + (cf.sn || ("مدرسة رقم " + cf.sid)) + " (" + cf.sid + ")";
 }
@@ -294,11 +326,10 @@ function saveSettings(){
   cf.dirAr = el("dirArSet").value.trim() || "الخليل";
   var np = el("newPass").value.trim();
   if (np){ cf.pw = np; el("newPass").value = ""; }
-  saveLocal();
   fillSettings();
   rn();
-  if (typeof window.__syncPush === "function") window.__syncPush(cf, db, iv);
-  notify("تم حفظ الإعدادات");
+  triggerCloudSave();
+  notify("تم حفظ الإعدادات ومزامنتها");
 }
 
 function resetForm(){
@@ -335,14 +366,37 @@ function sv(){
   };
   var idx = db.findIndex(function(r){ return r.id === row.id; });
   if (idx >= 0) db[idx] = row; else db.push(row);
-  saveLocal();
   resetForm();
   rn();
-  if (typeof window.__syncPush === "function") window.__syncPush(cf, db, iv);
-  notify("تم حفظ الحركة");
+  triggerCloudSave();
+  notify("تم حفظ الحركة ومزامنتها");
+}
+
+function getFilteredAndSorted(){
+  var term = (el("q").value || "").trim().toLowerCase();
+  var mode = el("searchBy") ? el("searchBy").value : "all";
+  var sortMode = el("sortBy") ? el("sortBy").value : (cf.sortBy || "page");
+
+  var filtered = db.filter(function(r){
+    if (!term) return true;
+    var pgStr = String(r.pg || "").toLowerCase();
+    var cdStr = String(r.cd || "").toLowerCase();
+    var nmStr = String(r.nm || "").toLowerCase();
+    if (mode === "code") return cdStr.indexOf(term) >= 0;
+    if (mode === "page") return pgStr.indexOf(term) >= 0;
+    if (mode === "name") return nmStr.indexOf(term) >= 0;
+    return (cdStr + " " + pgStr + " " + nmStr).indexOf(term) >= 0;
+  });
+
+  return filtered.slice().sort(function(a, b){
+    if (sortMode === "name") return String(a.nm || "").localeCompare(String(b.nm || ""), "ar");
+    if (sortMode === "code") return String(a.cd || "").localeCompare(String(b.cd || ""), "ar");
+    return (Number(a.pg) || 0) - (Number(b.pg) || 0) || (a.id - b.id);
+  });
 }
 
 function groupsList(){
+  var sortMode = el("sortBy") ? el("sortBy").value : (cf.sortBy || "page");
   var map = {};
   db.forEach(function(r){
     var k = String(r.pg || 1) + "_" + String(r.cd || "") + "_" + String(r.nm || "");
@@ -351,16 +405,16 @@ function groupsList(){
     map[k].bal += (Number(r.inQ) || 0) - (Number(r.outQ) || 0);
     if (r.rm && map[k].rooms.indexOf(r.rm) < 0) map[k].rooms.push(r.rm);
   });
-  return Object.keys(map).map(function(k){ return map[k]; }).sort(function(a,b){ return a.pg - b.pg; });
+  return Object.keys(map).map(function(k){ return map[k]; }).sort(function(a, b){
+    if (sortMode === "name") return String(a.nm || "").localeCompare(String(b.nm || ""), "ar");
+    if (sortMode === "code") return String(a.cd || "").localeCompare(String(b.cd || ""), "ar");
+    return a.pg - b.pg;
+  });
 }
 
 function rn(){
   if (!curKey) return;
-  var term = (el("q").value || "").trim().toLowerCase();
-  var list = db.filter(function(r){
-    return !term || [r.pg, r.nm, r.cd, r.nt, r.rm, r.st].join(" ").toLowerCase().indexOf(term) >= 0;
-  }).sort(function(a,b){ return (Number(a.pg)||0) - (Number(b.pg)||0); });
-
+  var list = getFilteredAndSorted();
   var totIn = db.reduce(function(s,r){ return s + (Number(r.inQ)||0); }, 0);
   var totOut = db.reduce(function(s,r){ return s + (Number(r.outQ)||0); }, 0);
   var net = totIn - totOut;
@@ -376,7 +430,7 @@ function rn(){
   el("tb").innerHTML = list.length ? list.map(function(r, i){
     run += (Number(r.inQ)||0) - (Number(r.outQ)||0);
     return '<tr><td>'+(i+1)+'</td><td>'+esc(r.pg)+'</td><td>'+esc(r.cd)+'</td><td><b>'+esc(r.nm)+'</b></td><td>'+esc(r.dt)+'</td><td>'+esc(r.dc)+'</td><td>'+esc(r.nt)+'</td><td>'+(Number(r.inQ)||0)+'</td><td>'+(Number(r.outQ)||0)+'</td><td><b>'+run+'</b></td><td>'+esc(r.sr)+'</td><td>'+esc(r.rm)+'</td><td>'+esc(r.st)+'</td><td class="np"><button type="button" class="btn m2 s" data-del="'+r.id+'">حذف</button></td></tr>';
-  }).join("") : '<tr><td colspan="14">لا توجد بيانات</td></tr>';
+  }).join("") : '<tr><td colspan="14">لا توجد بيانات مطابقة</td></tr>';
 
   var grps = groupsList();
   el("itb").innerHTML = grps.length ? grps.map(function(g, i){
@@ -406,6 +460,26 @@ function exportJson(){
   a.click();
 }
 
+window.__applyRemoteSnapshot = function(remote){
+  if (!remote || !curKey) return;
+  var rTs = Number(remote.updatedAt || 0);
+  if (rTs && lastUpdatedAt && rTs <= lastUpdatedAt) return;
+  lastUpdatedAt = rTs || Date.now();
+  if (remote.cf && typeof remote.cf === "object") {
+    cf = Object.assign({}, cf, remote.cf);
+  }
+  if (Array.isArray(remote.db)) {
+    db = remote.db;
+  }
+  if (remote.iv && typeof remote.iv === "object") {
+    iv = remote.iv;
+  }
+  saveLocal();
+  fillSettings();
+  rn();
+  notify("☁️ تم تحديث البيانات من السحابة");
+};
+
 el("btnLogin").addEventListener("click", doLogin);
 el("btnDemo").addEventListener("click", demoLogin);
 el("btnHomeTop").addEventListener("click", goHome);
@@ -415,6 +489,15 @@ el("btnSaveItem").addEventListener("click", sv);
 el("btnSaveSettings").addEventListener("click", saveSettings);
 el("btnExportJson").addEventListener("click", exportJson);
 el("q").addEventListener("input", rn);
+el("searchBy").addEventListener("change", rn);
+el("sortBy").addEventListener("change", function(){
+  cf.sortBy = el("sortBy").value;
+  saveLocal();
+  rn();
+});
+el("btnSyncNow").addEventListener("click", function(){
+  if (typeof window.__syncPullAndPush === "function") window.__syncPullAndPush(cf, db, iv, lastUpdatedAt);
+});
 ["btnPrint1","btnPrint2","btnPrint3","btnPrint4"].forEach(function(id){
   el(id).addEventListener("click", function(){ window.print(); });
 });
@@ -431,9 +514,9 @@ el("tb").addEventListener("click", function(ev){
   var delId = ev.target && ev.target.getAttribute("data-del");
   if (delId){
     db = db.filter(function(r){ return String(r.id) !== String(delId); });
-    saveLocal();
     rn();
-    if (typeof window.__syncPush === "function") window.__syncPush(cf, db, iv);
+    triggerCloudSave();
+    notify("تم حذف الحركة");
   }
 });
 </script>
@@ -441,25 +524,83 @@ el("tb").addEventListener("click", function(ev){
 <script type="module">
 import { initializeApp, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-window.__syncPush = async function(cfgObj, dbArr, ivObj){
+var unsub = null;
+var fdbInstance = null;
+var authInstance = null;
+
+async function ensureCloud(){
+  var app = null;
+  try { app = getApp("afafCloud"); } catch(e){ app = initializeApp(firebaseConfig, "afafCloud"); }
+  authInstance = getAuth(app);
+  if (!authInstance.currentUser) await signInAnonymously(authInstance);
+  fdbInstance = getFirestore(app);
+  return fdbInstance;
+}
+
+function getSchoolDocRef(fdb, sid){
+  return doc(fdb, "schools_data", "school_" + String(sid).trim());
+}
+
+window.__syncConnect = async function(sid, cfgObj, dbArr, ivObj, localTs){
+  var pill = document.getElementById("syncStatus");
+  try {
+    if (pill) pill.textContent = "🔄 جاري المزامنة...";
+    var fdb = await ensureCloud();
+    var ref = getSchoolDocRef(fdb, sid);
+
+    if (unsub) { unsub(); unsub = null; }
+
+    var snap = await getDoc(ref);
+    if (snap.exists()){
+      var remote = snap.data() || {};
+      var rTs = Number(remote.updatedAt || 0);
+      if (rTs > (Number(localTs) || 0) && typeof window.__applyRemoteSnapshot === "function"){
+        window.__applyRemoteSnapshot(remote);
+      } else if ((Array.isArray(dbArr) && dbArr.length > 0) || rTs === 0){
+        await setDoc(ref, { cf: cfgObj, db: dbArr, iv: ivObj, updatedAt: localTs || Date.now() }, { merge: true });
+      }
+    } else {
+      await setDoc(ref, { cf: cfgObj, db: dbArr, iv: ivObj, updatedAt: localTs || Date.now() }, { merge: true });
+    }
+
+    unsub = onSnapshot(ref, function(liveSnap){
+      if (!liveSnap.exists()) return;
+      var liveData = liveSnap.data() || {};
+      if (typeof window.__applyRemoteSnapshot === "function"){
+        window.__applyRemoteSnapshot(liveData);
+      }
+    });
+
+    if (pill) pill.textContent = "☁️ متصل سحابياً";
+  } catch(e){
+    if (pill) pill.textContent = "⚠️ تحقق من قواعد Firestore";
+  }
+};
+
+window.__syncPush = async function(cfgObj, dbArr, ivObj, tsVal){
   if (!cfgObj || !cfgObj.sid) return;
   var pill = document.getElementById("syncStatus");
   try {
     if (pill) pill.textContent = "🔄 مزامنة...";
-    var app = null;
-    try { app = getApp("afafCloud"); } catch(e){ app = initializeApp(firebaseConfig, "afafCloud"); }
-    var auth = getAuth(app);
-    if (!auth.currentUser) await signInAnonymously(auth);
-    var fdb = getFirestore(app);
-    await setDoc(doc(fdb, "schools_data", "school_" + String(cfgObj.sid)), {
-      cf: cfgObj, db: dbArr, iv: ivObj, updatedAt: Date.now()
-    }, { merge: true });
+    var fdb = await ensureCloud();
+    var ref = getSchoolDocRef(fdb, cfgObj.sid);
+    await setDoc(ref, { cf: cfgObj, db: dbArr, iv: ivObj, updatedAt: tsVal || Date.now() }, { merge: true });
     if (pill) pill.textContent = "☁️ متصل سحابياً";
   } catch(e){
-    if (pill) pill.textContent = "💻 محفوظ محلياً";
+    if (pill) pill.textContent = "⚠️ تحقق من قواعد Firestore";
   }
+};
+
+window.__syncPullAndPush = async function(cfgObj, dbArr, ivObj, localTs){
+  if (!cfgObj || !cfgObj.sid) return;
+  await window.__syncConnect(cfgObj.sid, cfgObj, dbArr, ivObj, localTs);
+  notify("☁️ تمت المزامنة");
+};
+
+window.__syncDisconnect = function(){
+  if (unsub) { unsub(); unsub = null; }
 };
 </script>
 </body>
